@@ -1,3 +1,5 @@
+dx9.ShowConsole(false) -- Hides console (change to true if you need debug visibility temporarily)
+
 --// Damon is king 
 local Lib = loadstring(dx9.Get("https://raw.githubusercontent.com/soupg/DXLibUI/main/main.lua"))()
 
@@ -116,6 +118,9 @@ function BoxESP(params)
     if humanoid then
         hp = dx9.GetHealth(humanoid) or 100
         maxhp = dx9.GetMaxHealth(humanoid) or 100
+        -- print("[HEALTH] " .. name .. ": " .. math.floor(hp) .. "/" .. math.floor(maxhp))  -- Debug console (commented out)
+    else
+        -- print("[DEBUG] No Humanoid in " .. name .. " - using 100/100")  -- Commented out
     end
 
     -- Health Text (above head)
@@ -173,3 +178,4 @@ coroutine.wrap(function()
 end)()
 
 Lib:Notify("Prince ESP Loaded - Real Health Bar Integrated! 👑", 5)
+-- print("[DEBUG] Script running - Check console for HP values")  -- Commented out
